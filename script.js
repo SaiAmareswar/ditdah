@@ -32,19 +32,19 @@ function play(str){
 let down=0,cur='',text='',t1,t2,marks=[];
 function press(){
   if(down)return;stop();clearTimeout(t1);clearTimeout(t2);
-  down=performance.now();tone(true);$('deck').classList.add('on');marks.push({s:down});
+  down=performance.now();tone(true);$('deck').classList.add('on');document.body.classList.add('keying');marks.push({s:down});
 }
 function release(){
   if(!down)return;
   const now=performance.now(),d=now-down;down=0;marks[marks.length-1].e=now;
-  tone(false);$('deck').classList.remove('on');
+  tone(false);$('deck').classList.remove('on');document.body.classList.remove('keying');
   cur+=d<unit()*2?'.':'-';
   $('now').textContent=show(cur)+'  '+(R[cur]||'?');light(cur);
   t1=setTimeout(commit,Math.max(450,unit()*4));
 }
 function commit(){
   const ch=R[cur]||'#';cur='';text+=ch;render();judge(ch);
-  $('now').textContent='';light('');
+  $('now').textContent='';
   t2=setTimeout(()=>{text+=' ';render();if(chatOpen&&$('say').value)$('say').value+=' '},unit()*8);
 }
 const render=()=>$('text').textContent=text.slice(-80);
@@ -98,21 +98,42 @@ function answer(c){
 /* tree */
 const nodes={};
 (function build(){
-  let lines='',dots='';
-  (function walk(code,x,y,w){
-    if(code.length<4)for(const s of '.-'){
-      const c=code+s,nx=x+(s==='.'?-w:w),ny=y+66;
-      lines+=`<line data-c="${c}" x1="${x}" y1="${y}" x2="${nx}" y2="${ny}"/>`;walk(c,nx,ny,w/2);
-    }
-    const shape=code.endsWith('-')?`<rect data-c="${code}" x="${x-14}" y="${y-13}" width="28" height="26" rx="5"/>`:`<circle data-c="${code}" cx="${x}" cy="${y}" r="${code?15:9}"/>`;
-    dots+=`<g>${shape}<text x="${x}" y="${y+5}">${R[code]||''}</text></g>`;
-  })('',320,20,160);
-  $('tree').innerHTML=lines+dots;
-  $('tree').querySelectorAll('[data-c]').forEach(e=>(nodes[e.dataset.c]=nodes[e.dataset.c]||[]).push(e));
+  for(const [id,root] of [['treeE','.'],['treeT','-']]){
+    let lines='',dots='';
+    (function walk(code,x,y,w){
+      if(code.length<4)for(const s of '.-'){
+        const c=code+s,nx=x+(s==='.'?-w:w),ny=y+70;
+        lines+=`<line data-c="${c}" x1="${x}" y1="${y}" x2="${nx}" y2="${ny}"/>`;walk(c,nx,ny,w/2);
+      }
+      const ch=R[code]||'',dash=code.endsWith('-'),r=ch?17:7;
+      const shape=dash?`<rect data-c="${code}" x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" rx="6"/>`:`<circle data-c="${code}" cx="${x}" cy="${y}" r="${r}"/>`;
+      dots+=`<g class="${dash?'dash':'dot'}" data-ch="${ch}">${shape}<text x="${x}" y="${y+6}">${ch}</text></g>`;
+    })(root,160,28,80);
+    $(id).innerHTML=lines+dots;
+  }
+  document.querySelectorAll('.trees [data-c]').forEach(e=>(nodes[e.dataset.c]=nodes[e.dataset.c]||[]).push(e));
+  document.querySelector('.trees').onclick=e=>{const g=e.target.closest('g');if(g&&g.dataset.ch){play(g.dataset.ch);light(M[g.dataset.ch])}};
 })();
 function light(code){
   Object.entries(nodes).forEach(([c,els])=>els.forEach(e=>e.classList.toggle('lit',code!==''&&code.startsWith(c))));
+  $('read').textContent=code?`${R[code]||'?'}  ${show(code)}`:'Ready';
 }
+const tk=$('tkey');
+tk.onpointerdown=e=>{e.preventDefault();tk.setPointerCapture(e.pointerId);tk.classList.add('hit');press()};
+tk.onpointerup=tk.onpointercancel=()=>{tk.classList.remove('hit');release()};tk.oncontextmenu=e=>e.preventDefault();
+
+/* telegraph key artwork for the send buttons */
+(function(){
+  const art=`<svg class="tg" viewBox="0 0 240 130" aria-hidden="true">
+<rect x="10" y="102" width="220" height="22" rx="9" fill="#4a2a14"/><rect x="10" y="96" width="220" height="20" rx="9" fill="#8a5429"/>
+<rect x="66" y="84" width="20" height="14" rx="3" fill="#b9821f"/><rect x="142" y="68" width="18" height="30" rx="4" fill="#b9821f"/>
+<circle class="spark" cx="76" cy="81" r="13" fill="#fff3b0"/>
+<g class="lever"><rect x="36" y="62" width="188" height="11" rx="5.5" fill="#efbb4c"/><rect x="42" y="64" width="176" height="2.5" rx="1" fill="#ffe9ad"/>
+<rect x="72" y="72" width="8" height="6" fill="#efbb4c"/><rect x="50" y="42" width="14" height="22" fill="#b9821f"/>
+<ellipse cx="57" cy="42" rx="33" ry="14" fill="#10181a"/><ellipse cx="57" cy="36" rx="28" ry="9" fill="#2c3b3f"/><ellipse cx="48" cy="33" rx="10" ry="3" fill="#ffffff55"/>
+<circle cx="151" cy="68" r="7" fill="#7a5210"/><circle cx="151" cy="68" r="2.5" fill="#ffe9ad"/></g></svg>`;
+  for(const id of ['key','tkey'])$(id).innerHTML=art+'<span>Hold to send</span>';
+})();
 
 /* paper tape */
 const cv=$('tape'),g=cv.getContext('2d');
