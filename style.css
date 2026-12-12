@@ -105,3 +105,32 @@ header .tabbar nav{flex:1;min-width:0;overflow:hidden;margin:0;padding:6px 2px}
   .scroll svg{min-width:520px}
   #code{flex:1}
 }
+
+/* decoding tree */
+.trees{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;margin-top:10px}
+.trees figure{margin:0;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:12px 8px}
+.trees figcaption{font-weight:800;text-align:center;margin-bottom:6px}
+.trees svg{display:block;width:100%;max-width:520px;margin:auto}
+.trees g{cursor:pointer}
+.trees text{font-size:17px;font-weight:800}
+.trees .dot circle{stroke:var(--brass);stroke-width:2.5}
+.trees .dash rect{stroke:var(--hot);stroke-width:2.5}
+.trees .lit{fill:var(--brass);stroke:var(--brass)}
+.treekey{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;align-items:center;margin-top:12px;padding:10px;background:var(--deck);color:var(--deckink);border-radius:18px;box-shadow:0 8px 24px #0006}
+#read{min-width:8ch;text-align:center;font-weight:800;font-size:1.3rem}
+#tkey{flex:1;padding:18px;border:0;background:var(--brass);color:#241800;font-weight:800;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#tkey.hit{transform:scale(.96);box-shadow:0 0 0 6px #ffcc5566}
+
+/* telegraph key buttons */
+button#key,button#tkey{display:flex;align-items:center;justify-content:center;border:2px solid #efbb4c66;background:radial-gradient(120% 100% at 50% 0,#2a6670,#0b2c33);color:#fff3d1;font-weight:800;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;box-shadow:0 7px 0 #061b20,0 14px 24px #0006;transition:transform .07s,box-shadow .07s,border-color .07s}
+button#key{flex-direction:column;width:min(100%,360px);height:auto;margin:18px auto 14px;padding:10px 16px 14px;border-radius:28px;font-size:1.15rem}
+button#tkey{flex:1;gap:12px;padding:4px 12px;border-radius:18px}
+button#key:hover,button#tkey:hover{transform:none;border-color:#efbb4c}
+#key .tg{width:100%;max-width:300px}#tkey .tg{width:120px;max-width:45%}
+.tg{display:block;pointer-events:none}
+.tg .lever{transform-origin:151px 68px;transition:transform .06s}
+.tg .spark{opacity:0}
+.on button#key,.keying button#key,.keying button#tkey{transform:translateY(5px);border-color:#ffd978;box-shadow:0 2px 0 #061b20,0 0 30px 6px #ffcc5577;animation:none}
+.on #key .lever,.keying .tg .lever{transform:rotate(-5deg)}
+.on #key .spark,.keying .tg .spark{opacity:.9;animation:spark .18s infinite alternate}
+@keyframes spark{to{opacity:.35}}
