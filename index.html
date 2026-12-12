@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dit Dah: learn Morse by tapping</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<div class="bar"><h1>Dit Dah<i>•—</i></h1>
+<button id="open" aria-label="Open chat room" title="Create or join a chat room">💬<b id="badge" hidden></b></button></div>
+<nav id="modes"><button data-m="learn" aria-pressed="true">🎓 Learn</button><button data-m="words" aria-pressed="false">🔤 Words</button><button data-m="listen" aria-pressed="false">🎧 Listen</button><button data-m="free" aria-pressed="false">📟 Free key</button><button data-m="tree" aria-pressed="false">🌳 Tree</button><button data-m="translate" aria-pressed="false">🔁 Translate</button><button data-m="chars" aria-pressed="false">📖 Chart</button><button data-m="settings" aria-pressed="false">⚙️ Settings</button></nav>
+</header>
+<main>
+<div data-v="learn words listen free"><section class="panel" aria-live="polite">
+<div class="row" id="lessons"></div>
+<div class="big" id="target">E</div>
+<div class="code" id="hint"></div>
+<p id="msg"></p>
+<div class="row" id="choices"></div>
+<div class="row">
+<button id="hear">Play sound</button>
+<button id="peek">Hide code</button>
+<button id="skip">Skip</button>
+</div>
+<p id="score"></p>
+</section>
+
+</div>
+<div data-v="learn words free tree"><section class="deck" id="deck">
+<div class="top"><div id="lamp"></div><canvas id="tape" aria-label="Paper tape of your signals"></canvas></div>
+<button id="key">TAP</button>
+<p style="color:inherit">Hold the button or the <b>Space</b> bar</p>
+<div id="now"></div>
+<div id="text"></div>
+<div class="row"><button id="back">Delete word</button><button id="clear">Clear</button></div>
+</section>
+
+</div>
+<div data-v="tree" hidden><h2>The decoding tree</h2>
+<p>Start at the top. A dot steps left, a dash steps right. Watch your path light up as you key.</p>
+<div class="scroll"><svg id="tree" viewBox="0 0 640 290"></svg></div>
+
+</div>
+<div data-v="translate" hidden><h2>Translator</h2>
+<textarea id="tin" rows="2" aria-label="Text to translate">SOS</textarea>
+<div class="code" id="tout" style="overflow-wrap:anywhere;font-size:1.4rem"></div>
+<div class="row"><button id="tplay">Play message</button><button id="tstop">Stop</button></div>
+
+</div>
+<div data-v="chars" hidden><h2>All characters</h2>
+<p>Tap one to hear it. A green border means you have keyed it correctly 3 times.</p>
+<div class="chart" id="chart"></div>
+
+</div>
+<div data-v="settings" hidden><h2>Settings</h2>
+<div class="set">
+<label>Speed: <b id="wv"></b> words per minute<input type="range" id="wpm" min="5" max="25" value="10"></label>
+<label>Pitch: <b id="fv"></b> Hz<input type="range" id="freq" min="300" max="900" step="10" value="600"></label>
+<label>Volume: <b id="vv"></b>%<input type="range" id="vol" min="0" max="100" value="50"></label>
+</div>
+<p>Keys: Space sends, Backspace deletes a word, Esc clears.</p>
+</div>
+</main>
+<div id="shade"></div>
+<aside id="drawer" aria-label="Chat room">
+<div class="bar"><h2 id="chattitle">📡 Chat room</h2><button id="close" aria-label="Close chat">✕</button></div>
+<p>Create a room or join with a 6-character code.</p>
+<section class="panel">
+<div id="lobby">
+<div class="row"><input id="name" maxlength="20" placeholder="Your name" aria-label="Your name"></div>
+<div class="row"><button id="make">Create a room</button><input id="code" maxlength="6" size="9" placeholder="Room code" aria-label="Room code"><button id="join">Join room</button></div>
+</div>
+<div id="room" hidden>
+<b>Room <span id="rc" class="code"></span></b>
+<div class="row"><button id="copy">Copy invite link</button><button id="leave">Leave room</button></div>
+<div class="row"><input id="link" readonly aria-label="Invite link" style="flex:1"></div>
+<div id="log" aria-live="polite"></div>
+<div class="row"><input id="say" maxlength="200" placeholder="Type a message" aria-label="Message" style="flex:1"><button id="send">Send</button></div>
+<button id="mini">Hold here to type in Morse</button>
+<div class="row"><button id="keyed">Use my keyed text</button><label><input type="checkbox" id="auto"> Play new messages aloud</label></div>
+</div>
+<p id="cs" role="status"></p>
+</section>
+
+</aside>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
