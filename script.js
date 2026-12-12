@@ -244,3 +244,37 @@ const mk=$('mini');mk.onpointerdown=e=>{e.preventDefault();mk.setPointerCapture(
 mk.onpointerup=mk.onpointercancel=()=>{mk.classList.remove('hit');release()};mk.oncontextmenu=e=>e.preventDefault();
 $('open').addEventListener('click',()=>{unread=0});
 addEventListener('hashchange',invite);invite();
+
+/* "More" menu: tabs that don't fit in the header move into a dropdown */
+(function(){
+  const nav=$('modes'),bar=document.createElement('div');bar.className='tabbar';
+  nav.before(bar);bar.append(nav);
+  const more=document.createElement('button'),menu=document.createElement('div');
+  more.id='more';more.setAttribute('aria-expanded','false');menu.id='menu';menu.hidden=true;bar.append(more,menu);
+  const tabs=[...nav.children];
+  const toggle=o=>{menu.hidden=!o;more.setAttribute('aria-expanded',o)};
+  function fit(){
+    toggle(false);tabs.forEach(t=>t.hidden=false);more.hidden=true;
+    if(nav.scrollWidth<=nav.clientWidth+1)return;
+    more.hidden=false;more.textContent='More ▾';more.classList.remove('active');
+    const extra=[];
+    const hideLast=()=>{const t=tabs[tabs.length-1-extra.length];t.hidden=true;extra.unshift(t)};
+    while(extra.length<tabs.length&&nav.scrollWidth>nav.clientWidth+1)hideLast();
+    const cur=extra.find(t=>t.getAttribute('aria-pressed')==='true');
+    if(cur){
+      more.textContent=cur.textContent+' ▾';more.classList.add('active');
+      while(extra.length<tabs.length&&nav.scrollWidth>nav.clientWidth+1)hideLast();
+    }
+    menu.replaceChildren(...extra.map(t=>{
+      const b=document.createElement('button');b.textContent=t.textContent;b.setAttribute('aria-current',t===cur);
+      b.onclick=()=>t.click();return b;
+    }));
+  }
+  more.onclick=()=>toggle(menu.hidden);
+  nav.addEventListener('click',fit);
+  menu.addEventListener('click',()=>setTimeout(fit));
+  document.addEventListener('pointerdown',e=>{if(!bar.contains(e.target))toggle(false)});
+  new ResizeObserver(fit).observe(bar);
+  document.fonts&&document.fonts.ready.then(fit);
+  fit();
+})();
