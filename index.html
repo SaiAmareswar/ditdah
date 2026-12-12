@@ -29,7 +29,7 @@
 </section>
 
 </div>
-<div data-v="learn words free tree"><section class="deck" id="deck">
+<div data-v="learn words free"><section class="deck" id="deck">
 <div class="top"><div id="lamp"></div><canvas id="tape" aria-label="Paper tape of your signals"></canvas></div>
 <button id="key">TAP</button>
 <p style="color:inherit">Hold the button or the <b>Space</b> bar</p>
@@ -40,8 +40,13 @@
 
 </div>
 <div data-v="tree" hidden><h2>The decoding tree</h2>
-<p>Start at the top. A dot steps left, a dash steps right. Watch your path light up as you key.</p>
-<div class="scroll"><svg id="tree" viewBox="0 0 640 290"></svg></div>
+<p>A dot goes left, a dash goes right. Hold the key below to light up a path, or tap a letter to hear it.</p>
+<div class="trees">
+<figure><figcaption>Starts with a dot •</figcaption><svg id="treeE" viewBox="0 0 320 270"></svg></figure>
+<figure><figcaption>Starts with a dash —</figcaption><svg id="treeT" viewBox="0 0 320 270"></svg></figure>
+</div>
+<div class="treekey"><output id="read">Ready</output><button id="tkey">Hold to key</button></div>
+
 
 </div>
 <div data-v="translate" hidden><h2>Translator</h2>
