@@ -79,3 +79,29 @@ svg .lit{animation:glow .7s infinite alternate}
 @keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(200deg);opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bit{display:none}}
 [hidden]{display:none!important}
+
+/* responsive layout */
+header{padding-left:max(16px,calc(50% - 584px));padding-right:max(16px,calc(50% - 584px))}
+main{max-width:1200px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:16px;align-items:start}
+main>div{min-width:0}
+main>[data-v="tree"],main>[data-v="chars"]{grid-column:1/-1}
+main .deck{margin-top:0}
+.tabbar{position:relative;display:flex;align-items:center;gap:6px;margin-top:8px}
+header .tabbar nav{flex:1;min-width:0;overflow:hidden;margin:0;padding:6px 2px}
+#more{white-space:nowrap;flex:none}
+#more.active{background:var(--ink);color:var(--bg)}
+#menu{position:absolute;right:0;top:100%;z-index:8;display:flex;flex-direction:column;gap:6px;min-width:190px;max-height:65vh;overflow-y:auto;padding:8px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;box-shadow:0 12px 30px #0005;animation:in .25s both}
+#menu button{text-align:left}
+#menu button[aria-current=true]{border-color:var(--brass);border-width:2.5px}
+@media (max-width:600px){
+  main{padding:14px 10px 36px}
+  header h1{font-size:1.6rem}
+  #open{width:44px;height:44px;font-size:1.25rem}
+  .panel,.deck{padding:12px}
+  .big{font-size:3.4rem}
+  .code{font-size:1.5rem}
+  #key{width:140px;height:140px}
+  .chart{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}
+  .scroll svg{min-width:520px}
+  #code{flex:1}
+}
